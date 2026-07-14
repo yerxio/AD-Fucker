@@ -9,7 +9,6 @@ import com.hujiayucc.hook.hooker.sdk.SdkHookerRegistry
 import com.hujiayucc.hook.hooker.sdk.SdkHookerResolver
 import com.hujiayucc.hook.hooker.util.ClickInfo
 import com.hujiayucc.hook.hooker.util.Hooker
-import com.hujiayucc.hook.hooker.util.Loader
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface
 
@@ -18,7 +17,6 @@ class ModuleMain : XposedModule() {
         private const val TAG = "ModuleMain"
         private const val PREFS_NAME = "config"
 
-        val BUILTIN_HOOKERS = listOf(Loader)
         val SDK_HOOKERS: List<Hooker> = SdkHookerRegistry.hookers
 
         @Volatile
@@ -79,9 +77,9 @@ class ModuleMain : XposedModule() {
                     appHookers.joinToString { it.javaClass.simpleName }.ifEmpty { "none" }
             )
             val hookers = if (ClickInfo.isEnabled()) {
-                BUILTIN_HOOKERS + ClickInfo + appHookers
+                listOf(ClickInfo) + appHookers
             } else {
-                BUILTIN_HOOKERS + appHookers
+                appHookers
             }
             hookers.forEach { it.call(param) }
             if (appHookers.isEmpty()) {
