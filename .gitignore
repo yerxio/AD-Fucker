@@ -24,3 +24,7 @@ local.properties
 .backup/
 keystore.properties
 *.jks
+
+
+# AI
+.codex
